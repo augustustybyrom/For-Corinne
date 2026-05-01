@@ -1,0 +1,2664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A private little corner made for Corinne.">
+<title>For Corinne</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #140811;
+    --panel: rgba(35, 20, 31, 0.82);
+    --panel-strong: rgba(255, 255, 255, 0.1);
+    --text: #fff9fb;
+    --muted: #e9c8d6;
+    --pink: #ff6fa8;
+    --rose: #f43f7f;
+    --lavender: #b8a7ff;
+    --mint: #9ee7cf;
+    --gold: #ffd36a;
+    --shadow: 0 24px 80px rgba(15, 6, 13, 0.48);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 10% 12%, rgba(255, 111, 168, 0.42), transparent 26rem),
+        radial-gradient(circle at 92% 8%, rgba(184, 167, 255, 0.34), transparent 24rem),
+        linear-gradient(145deg, #120813 0%, #2c1024 48%, #120813 100%);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 82%);
+    z-index: -2;
+}
+
+body::after {
+    content: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.72rem 1rem;
+    color: #170812;
+    background: var(--text);
+    cursor: pointer;
+    font-weight: 750;
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(255, 111, 168, 0.24);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.panic-button {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 12;
+    color: white;
+    background: var(--rose);
+    box-shadow: 0 16px 40px rgba(244, 63, 127, 0.36);
+}
+
+.panic-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background:
+        radial-gradient(circle at 50% 15%, rgba(255, 211, 106, 0.18), transparent 22rem),
+        rgba(9, 4, 8, 0.94);
+    backdrop-filter: blur(18px);
+}
+
+.panic-overlay[hidden] {
+    display: none;
+}
+
+.panic-panel {
+    width: min(960px, 100%);
+    max-height: min(92vh, 900px);
+    overflow: auto;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 24px;
+    padding: clamp(1rem, 3vw, 2rem);
+    background: rgba(27, 15, 25, 0.94);
+    box-shadow: var(--shadow);
+}
+
+.panic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.panic-header h2 {
+    margin: 0;
+}
+
+.prayer-card {
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.prayer-card h3 {
+    margin: 0 0 1rem;
+    color: var(--gold);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+}
+
+.lords-prayer {
+    max-width: 720px;
+    margin: 0 auto;
+    color: var(--text);
+    font-size: clamp(1.35rem, 4vw, 2.35rem);
+    line-height: 1.35;
+    font-weight: 800;
+}
+
+.panic-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.72fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.calm-list,
+.pookie-card {
+    border-radius: 18px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.calm-list h3,
+.pookie-card h3 {
+    margin: 0 0 0.8rem;
+}
+
+.calm-list ul {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.pookie-photo {
+    display: grid;
+    min-height: 260px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.pookie-photo img {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: cover;
+}
+
+.pookie-fallback {
+    padding: 1rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+.call-pookie {
+    margin: 0.9rem 0 0;
+    color: var(--gold);
+    font-size: 1.35rem;
+    line-height: 1.2;
+    font-weight: 900;
+    text-align: center;
+}
+
+.blossom-scene {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.falling-petal {
+    position: absolute;
+    top: -8vh;
+    width: 14px;
+    height: 22px;
+    border-radius: 75% 75% 55% 55%;
+    background: linear-gradient(160deg, #fff8fb 0%, #ffc0d8 58%, #ff7fb1 100%);
+    opacity: 0.42;
+    animation: petalFall 18s linear infinite;
+}
+
+.falling-petal:nth-child(2) {
+    left: 18vw;
+    animation-delay: -3s;
+    animation-duration: 21s;
+}
+
+.falling-petal:nth-child(3) {
+    left: 34vw;
+    animation-delay: -12s;
+    animation-duration: 24s;
+}
+
+.falling-petal:nth-child(4) {
+    left: 58vw;
+    animation-delay: -7s;
+    animation-duration: 20s;
+}
+
+.falling-petal:nth-child(5) {
+    left: 76vw;
+    animation-delay: -16s;
+    animation-duration: 26s;
+}
+
+.falling-petal:nth-child(6) {
+    left: 91vw;
+    animation-delay: -9s;
+    animation-duration: 23s;
+}
+
+@keyframes petalFall {
+    0% {
+        transform: translate3d(0, -8vh, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(4vw, 52vh, 0) rotate(155deg);
+    }
+
+    100% {
+        transform: translate3d(-2vw, 108vh, 0) rotate(330deg);
+    }
+}
+
+.lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(244, 63, 127, 0.28), transparent 24rem),
+        rgba(11, 5, 10, 0.92);
+    backdrop-filter: blur(18px);
+}
+
+.lock-screen[hidden] {
+    display: none;
+}
+
+.lock-card {
+    width: min(100%, 380px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 22px;
+    padding: 2rem;
+    text-align: center;
+    background: rgba(29, 15, 25, 0.82);
+    box-shadow: var(--shadow);
+}
+
+.lock-card h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(2rem, 9vw, 3.5rem);
+    line-height: 0.95;
+}
+
+.lock-card p {
+    margin: 0 0 1.3rem;
+    color: var(--muted);
+}
+
+.lock-form {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.lock-form input {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 0 1rem;
+    text-align: center;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.lock-error {
+    min-height: 1.4rem;
+    margin: 0;
+    color: #ffc5d8;
+    font-size: 0.95rem;
+}
+
+.site-shell {
+    width: min(1180px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 2rem 0 3rem;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    gap: 1.4rem;
+    align-items: stretch;
+    min-height: 48vh;
+    padding: clamp(1.2rem, 4vw, 3rem) 0 1.3rem;
+}
+
+.hero-copy {
+    align-self: center;
+    padding: clamp(1rem, 2vw, 1.5rem) 0;
+}
+
+.eyebrow {
+    margin: 0 0 1rem;
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 11ch;
+    margin: 0;
+    font-size: clamp(3.4rem, 13vw, 8.5rem);
+    line-height: 0.86;
+}
+
+.hero-copy > p:not(.eyebrow) {
+    max-width: 34rem;
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.65;
+}
+
+.hero-panel {
+    align-self: end;
+    min-height: 320px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+    padding: 1.3rem;
+    background:
+        linear-gradient(155deg, rgba(255, 111, 168, 0.22), rgba(255, 255, 255, 0.07)),
+        rgba(255, 255, 255, 0.07);
+    box-shadow: var(--shadow);
+}
+
+.today-card {
+    display: grid;
+    height: 100%;
+    align-content: space-between;
+    gap: 1.3rem;
+    border-radius: 18px;
+    padding: 1.2rem;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.today-card h2,
+.today-card p {
+    margin: 0;
+}
+
+.today-card h2 {
+    color: var(--gold);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.time-mode {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 32px;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.daily-message {
+    font-size: clamp(1.45rem, 3vw, 2.35rem);
+    line-height: 1.12;
+    font-weight: 800;
+}
+
+.daily-prompt {
+    margin-top: 1rem;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.since {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+}
+
+.since strong {
+    display: block;
+    color: var(--text);
+    font-size: 2rem;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1rem;
+}
+
+.tabs {
+    display: grid;
+    gap: 1rem;
+}
+
+.tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    padding: 0.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    width: fit-content;
+}
+
+.tab-button {
+    color: var(--muted);
+    background: transparent;
+}
+
+.tab-button:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.tab-button[aria-selected="true"] {
+    color: #170812;
+    background: var(--gold);
+}
+
+.tab-panel[hidden] {
+    display: none;
+}
+
+.tab-panel {
+    animation: fadeIn 180ms ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    grid-column: span 4;
+    min-height: 260px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 18px;
+    padding: 1rem;
+    background: var(--panel);
+    box-shadow: 0 16px 50px rgba(12, 5, 10, 0.24);
+}
+
+.card.wide {
+    grid-column: span 8;
+}
+
+.card.full {
+    grid-column: 1 / -1;
+}
+
+.card h2 {
+    margin: 0 0 0.7rem;
+    font-size: 1.05rem;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.media-frame {
+    width: 100%;
+    min-height: 170px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.media-frame img,
+.media-frame iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+}
+
+.media-frame img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin: 0.9rem 0;
+}
+
+.button-row button:first-child {
+    background: var(--pink);
+    color: white;
+}
+
+.button-row button:nth-child(2) {
+    background: var(--mint);
+}
+
+.spotify iframe {
+    height: 352px;
+}
+
+.music-intro {
+    margin-bottom: 1rem;
+}
+
+.music-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-top: 0.9rem;
+}
+
+.song-link {
+    display: grid;
+    gap: 0.25rem;
+    min-height: 84px;
+    padding: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    color: var(--text);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.08);
+    transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.song-link:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 111, 168, 0.5);
+    background: rgba(255, 111, 168, 0.13);
+}
+
+.song-link:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.song-title {
+    font-weight: 800;
+}
+
+.song-artist {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.music-moods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 0.9rem 0;
+}
+
+.mood-button {
+    min-height: 38px;
+    padding: 0.55rem 0.75rem;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+}
+
+.mood-button[aria-pressed="true"] {
+    color: #170812;
+    background: var(--mint);
+}
+
+.music-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.music-mode-label {
+    margin: 0;
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.verse-output {
+    min-height: 7rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.verse-card {
+    display: grid;
+    align-content: start;
+}
+
+.verse-text {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.08rem;
+    line-height: 1.65;
+}
+
+.verse-reference {
+    display: block;
+    margin-top: 0.8rem;
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.verse-output.is-loading {
+    color: var(--muted);
+}
+
+.verse-output.is-error {
+    border: 1px solid rgba(255, 211, 106, 0.32);
+}
+
+.devotional-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(280px, 0.75fr);
+    gap: 1rem;
+}
+
+.devotional-block,
+.quote-card {
+    min-height: 100%;
+    border-radius: 16px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.devotional-title,
+.quote-text {
+    margin: 0;
+    color: var(--text);
+}
+
+.devotional-title {
+    font-size: clamp(1.6rem, 4vw, 2.65rem);
+    line-height: 1.05;
+}
+
+.devotional-body {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+.devotional-prompt {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--gold);
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.devotional-source {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.devotional-source a {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.quote-card {
+    display: grid;
+    align-content: space-between;
+    gap: 1rem;
+}
+
+.quote-text {
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.quote-author {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.date-idea-output {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    align-items: start;
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.date-idea-title {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.35rem;
+    line-height: 1.15;
+}
+
+.date-idea-description {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.date-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.date-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 34px;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+    font-weight: 750;
+}
+
+.date-note {
+    margin: 0;
+    color: var(--gold);
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.date-map-link {
+    align-self: end;
+    justify-self: end;
+    color: var(--text);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.date-idea-main {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.next-step-card {
+    display: grid;
+    align-content: start;
+}
+
+.next-step-output {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.next-step-title {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.35rem;
+    line-height: 1.15;
+}
+
+.next-step-detail {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.countdown-card {
+    display: grid;
+    gap: 0.8rem;
+    min-height: 220px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 18px;
+    padding: 1rem;
+    background: var(--panel);
+    box-shadow: 0 16px 50px rgba(12, 5, 10, 0.24);
+}
+
+.countdown-card.featured {
+    grid-column: 1 / -1;
+    min-height: 260px;
+    background:
+        linear-gradient(155deg, rgba(255, 211, 106, 0.14), rgba(255, 111, 168, 0.12)),
+        var(--panel);
+}
+
+.countdown-card h2,
+.countdown-card p {
+    margin: 0;
+}
+
+.countdown-number {
+    color: var(--text);
+    font-size: clamp(3rem, 9vw, 6rem);
+    line-height: 0.9;
+    font-weight: 900;
+}
+
+.countdown-label {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.countdown-date,
+.countdown-note {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.countdown-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.countdown-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+    font-weight: 750;
+}
+
+.events-card {
+    display: grid;
+    gap: 1rem;
+}
+
+.events-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    justify-content: space-between;
+}
+
+.events-status {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.events-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+}
+
+.event-item {
+    display: grid;
+    gap: 0.65rem;
+    min-height: 160px;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 16px;
+    color: var(--text);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.08);
+    transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.event-item:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 211, 106, 0.42);
+    background: rgba(255, 211, 106, 0.1);
+}
+
+.event-title {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.25;
+}
+
+.event-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.event-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.85rem;
+    font-weight: 750;
+}
+
+.event-fallback {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.event-fallback a {
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    color: var(--text);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.08);
+    font-weight: 800;
+}
+
+.recipe-card {
+    display: grid;
+    gap: 1rem;
+}
+
+.recipe-box {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.recipe-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.recipe-content {
+    display: grid;
+    align-content: start;
+    gap: 0.8rem;
+}
+
+.recipe-title {
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    line-height: 1.05;
+}
+
+.recipe-summary {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.recipe-tags,
+.recipe-ingredients {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.recipe-tag,
+.ingredient-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.85rem;
+    font-weight: 750;
+}
+
+.recipe-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.recipe-actions a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0.72rem 1rem;
+    border-radius: 999px;
+    color: #170812;
+    background: var(--mint);
+    font-weight: 850;
+    text-decoration: none;
+}
+
+.recipe-status {
+    margin: 0;
+    color: var(--muted);
+}
+
+.recipe-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.recipe-type-button {
+    min-height: 38px;
+    padding: 0.55rem 0.75rem;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+}
+
+.recipe-type-button[aria-pressed="true"] {
+    color: #170812;
+    background: var(--gold);
+}
+
+.pug-empty {
+    display: grid;
+    min-height: 170px;
+    place-items: center;
+    padding: 1rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+footer {
+    padding: 2rem 0 0.5rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .card.wide {
+        grid-column: span 6;
+    }
+
+    .devotional-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-shell {
+        width: min(100% - 1rem, 1180px);
+        padding-top: 1rem;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 1rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(3.1rem, 21vw, 5.8rem);
+    }
+
+    .hero-panel {
+        min-height: 260px;
+        border-radius: 18px;
+    }
+
+    .card,
+    .card.wide {
+        grid-column: 1 / -1;
+        min-height: auto;
+    }
+
+    .tab-list {
+        width: 100%;
+        border-radius: 18px;
+    }
+
+    .tab-button {
+        flex: 1 1 9rem;
+    }
+
+    .spotify iframe {
+        height: 232px;
+    }
+
+    .music-list {
+        grid-template-columns: 1fr;
+    }
+
+    .date-idea-output {
+        grid-template-columns: 1fr;
+    }
+
+    .date-map-link {
+        justify-self: start;
+    }
+
+    .countdown-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .events-list,
+    .event-fallback {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-box {
+        grid-template-columns: 1fr;
+    }
+
+    .panic-button {
+        right: 0.75rem;
+        bottom: 0.75rem;
+    }
+
+    .panic-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+
+    .falling-petal {
+        animation: none !important;
+        opacity: 0.22;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="lock-screen" id="lockScreen" aria-labelledby="lockTitle">
+    <section class="lock-card">
+        <h1 id="lockTitle">For Corinne</h1>
+        <p>A private little place. Enter the code to open it.</p>
+        <form class="lock-form" id="lockForm">
+            <input type="password" id="pass" placeholder="enter code" autocomplete="current-password" inputmode="numeric" aria-describedby="lockError">
+            <button type="submit">Enter</button>
+            <p class="lock-error" id="lockError" role="status"></p>
+        </form>
+    </section>
+</div>
+
+<div class="blossom-scene" aria-hidden="true">
+    <span class="falling-petal"></span>
+    <span class="falling-petal"></span>
+    <span class="falling-petal"></span>
+    <span class="falling-petal"></span>
+    <span class="falling-petal"></span>
+    <span class="falling-petal"></span>
+</div>
+
+<button class="panic-button" type="button" onclick="openPanicMode()">I need calm</button>
+
+<section class="panic-overlay" id="panicOverlay" aria-labelledby="panicTitle" hidden>
+    <div class="panic-panel" role="dialog" aria-modal="true">
+        <div class="panic-header">
+            <h2 id="panicTitle">Breathe first.</h2>
+            <button type="button" onclick="closePanicMode()">Close</button>
+        </div>
+
+        <div class="prayer-card">
+            <h3>The Lord's Prayer</h3>
+            <p class="lords-prayer">
+                Our Father in heaven, hallowed be your name. Your kingdom come, your will be done, on earth as it is in heaven.
+                Give us today our daily bread. Forgive us our trespasses, as we forgive those who trespass against us.
+                And lead us not into temptation, but deliver us from the evil one.
+            </p>
+        </div>
+
+        <div class="panic-grid">
+            <div class="calm-list">
+                <h3>Right now</h3>
+                <ul>
+                    <li>You do not have to solve everything in this moment.</li>
+                    <li>Your body is sounding an alarm, but an alarm is not a prophecy.</li>
+                    <li>Put both feet on the floor. Breathe in for four. Breathe out for six.</li>
+                    <li>You are allowed to pause before you answer, decide, explain, or fix anything.</li>
+                    <li>God is near. Love is near. This wave can pass.</li>
+                </ul>
+            </div>
+
+            <div class="pookie-card">
+                <h3>Pookie backup plan</h3>
+                <div class="pookie-photo">
+                    <img src="images/pookie.jpg" alt="Pookie" onerror="this.parentElement.innerHTML='<div class=&quot;pookie-fallback&quot;>Add a photo named images/pookie.jpg and it will show up here.</div>'">
+                </div>
+                <p class="call-pookie">Just call Pookie.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="site-shell">
+    <section class="hero" aria-labelledby="pageTitle">
+        <div class="hero-copy">
+            <p class="eyebrow">A little world made for you</p>
+            <h1 id="pageTitle">For Corinne</h1>
+            <p>Music, small notes, favorite things, days together, and a few surprises collected in one soft corner of the internet.</p>
+        </div>
+
+        <aside class="hero-panel" aria-label="Today's note">
+            <div class="today-card">
+                <div>
+                    <span class="time-mode" id="timeMode"></span>
+                    <h2 id="timeGreeting">For You Today</h2>
+                    <p class="daily-message" id="dailyMsg"></p>
+                    <p class="daily-prompt" id="dailyPrompt"></p>
+                </div>
+                <div class="since">
+                    <span>Us, so far</span>
+                    <strong id="days"></strong>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <section class="tabs" aria-label="Corinne's page">
+        <div class="tab-list" role="tablist" aria-label="Reasons to stop by">
+            <button class="tab-button" type="button" id="devotionalTab" role="tab" aria-selected="true" aria-controls="devotionalPanel" onclick="switchTab('devotional')">Devotional</button>
+            <button class="tab-button" type="button" id="forYouTab" role="tab" aria-selected="false" aria-controls="forYouPanel" onclick="switchTab('forYou')">For You</button>
+            <button class="tab-button" type="button" id="countdownsTab" role="tab" aria-selected="false" aria-controls="countdownsPanel" onclick="switchTab('countdowns')">Countdowns</button>
+            <button class="tab-button" type="button" id="eventsTab" role="tab" aria-selected="false" aria-controls="eventsPanel" onclick="switchTab('events')">Events</button>
+            <button class="tab-button" type="button" id="recipesTab" role="tab" aria-selected="false" aria-controls="recipesPanel" onclick="switchTab('recipes')">Recipes</button>
+        </div>
+
+        <section class="tab-panel dashboard" id="devotionalPanel" role="tabpanel" aria-labelledby="devotionalTab">
+            <article class="card full devotional-card">
+                <div class="devotional-block">
+                    <p class="eyebrow">Today's Devotional</p>
+                    <h2 class="devotional-title" id="devotionalTitle"></h2>
+                    <p class="devotional-body" id="devotionalBody"></p>
+                    <p class="devotional-prompt" id="devotionalPrompt"></p>
+                    <p class="devotional-source">Classic companion reading: <a href="https://www.ccel.org/ccel/spurgeon/morneve.today.html" target="_blank" rel="noopener">Morning and Evening by C. H. Spurgeon</a>.</p>
+                </div>
+
+                <div class="verse-card">
+                    <h2>Verse of the Day</h2>
+                    <p>Something steady to carry with you today.</p>
+                    <button type="button" id="verseButton" onclick="fetchRandomBibleVerse()">Refresh verse</button>
+                    <div class="verse-output" id="verse" aria-live="polite">
+                        <p class="verse-text">Finding today's verse...</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="tab-panel dashboard" id="forYouPanel" role="tabpanel" aria-labelledby="forYouTab" hidden>
+            <article class="card wide spotify">
+                <h2>Comfort Playlist</h2>
+                <p class="music-intro">Pick the mood first, then let the site find a few songs for right now.</p>
+                <div class="music-moods" aria-label="Music moods">
+                    <button class="mood-button" type="button" aria-pressed="true" data-mood="soft" onclick="selectMusicMood('soft')">Soft</button>
+                    <button class="mood-button" type="button" aria-pressed="false" data-mood="heavy" onclick="selectMusicMood('heavy')">Heavy</button>
+                    <button class="mood-button" type="button" aria-pressed="false" data-mood="worship" onclick="selectMusicMood('worship')">Worship</button>
+                    <button class="mood-button" type="button" aria-pressed="false" data-mood="carRide" onclick="selectMusicMood('carRide')">Car Ride</button>
+                    <button class="mood-button" type="button" aria-pressed="false" data-mood="sadSafe" onclick="selectMusicMood('sadSafe')">Sad but Safe</button>
+                    <button class="mood-button" type="button" aria-pressed="false" data-mood="confidence" onclick="selectMusicMood('confidence')">Confidence</button>
+                </div>
+                <div class="music-actions">
+                    <button type="button" onclick="refreshMusic()">Refresh songs</button>
+                    <p class="music-mode-label" id="musicModeLabel">Soft mode</p>
+                </div>
+                <div class="music-list" id="musicList" aria-live="polite"></div>
+            </article>
+
+            <article class="card">
+                <h2>Pugs</h2>
+                <p>A quick smile button, because sometimes the internet should simply be nice.</p>
+                <div class="button-row">
+                    <button type="button" onclick="newPug()">Show pug</button>
+                </div>
+                <div class="media-frame" id="pug">
+                    <div class="pug-empty">Press a button for a pug break.</div>
+                </div>
+            </article>
+
+            <article class="card full date-idea-card">
+                <h2>Date Idea</h2>
+                <p>A little button for when you want us-time without overthinking it.</p>
+                <button type="button" onclick="newDateIdea()">Pick a date</button>
+                <div class="date-idea-output" id="dateIdea" aria-live="polite">
+                    <p class="date-idea-description">Press the button for a cute idea we could actually do.</p>
+                </div>
+            </article>
+
+            <article class="card full next-step-card">
+                <h2>What should I do now?</h2>
+                <p>One tiny care action for when the day feels too big or too blank.</p>
+                <button type="button" onclick="newNextStep()">Give me one thing</button>
+                <div class="next-step-output" id="nextStep" aria-live="polite">
+                    <p class="next-step-detail">Press the button when you want a gentle next step.</p>
+                </div>
+            </article>
+
+            <article class="card full quote-card">
+                <div>
+                    <p class="eyebrow">Woman of the Day</p>
+                    <p class="quote-text" id="womanQuote"></p>
+                </div>
+                <p class="quote-author" id="womanQuoteAuthor"></p>
+            </article>
+        </section>
+
+        <section class="tab-panel countdown-grid" id="countdownsPanel" role="tabpanel" aria-labelledby="countdownsTab" hidden>
+            <article class="countdown-card featured">
+                <p class="eyebrow">Big One</p>
+                <h2>Our Anniversary</h2>
+                <p class="countdown-number" id="anniversaryDays"></p>
+                <p class="countdown-label" id="anniversaryLabel"></p>
+                <p class="countdown-date" id="anniversaryDate"></p>
+                <p class="countdown-note">Original anniversary: March 12, 2026. Since that date has passed, this counts down to the next March 12.</p>
+            </article>
+
+            <article class="countdown-card">
+                <h2>My Birthday</h2>
+                <p class="countdown-number" id="corinneBirthdayDays"></p>
+                <p class="countdown-label" id="corinneBirthdayLabel"></p>
+                <p class="countdown-date" id="corinneBirthdayDate"></p>
+                <div class="countdown-meta">
+                    <span class="countdown-chip" id="corinneAge"></span>
+                </div>
+            </article>
+
+            <article class="countdown-card">
+                <h2>Pookie's Birthday</h2>
+                <p class="countdown-number" id="yourBirthdayDays"></p>
+                <p class="countdown-label" id="yourBirthdayLabel"></p>
+                <p class="countdown-date" id="yourBirthdayDate"></p>
+                <div class="countdown-meta">
+                    <span class="countdown-chip" id="yourAge"></span>
+                </div>
+            </article>
+
+            <article class="countdown-card">
+                <h2>Christmas</h2>
+                <p class="countdown-number" id="christmasDays"></p>
+                <p class="countdown-label" id="christmasLabel"></p>
+                <p class="countdown-date" id="christmasDate"></p>
+                <p class="countdown-note">Built-in excuse for lights, cocoa, gifts, and a cozy date.</p>
+            </article>
+
+            <article class="countdown-card">
+                <h2>Valentine's Day</h2>
+                <p class="countdown-number" id="valentinesDays"></p>
+                <p class="countdown-label" id="valentinesLabel"></p>
+                <p class="countdown-date" id="valentinesDate"></p>
+                <p class="countdown-note">A countdown for flowers, a handwritten note, and a date that feels planned on purpose.</p>
+            </article>
+
+            <article class="countdown-card">
+                <h2>New Year's Day</h2>
+                <p class="countdown-number" id="newYearDays"></p>
+                <p class="countdown-label" id="newYearLabel"></p>
+                <p class="countdown-date" id="newYearDate"></p>
+                <p class="countdown-note">A fresh-start countdown for prayers, goals, and tiny adventures.</p>
+            </article>
+        </section>
+
+        <section class="tab-panel dashboard" id="eventsPanel" role="tabpanel" aria-labelledby="eventsTab" hidden>
+            <article class="card full events-card">
+                <div class="events-toolbar">
+                    <div>
+                        <p class="eyebrow">Norfolk Weekends</p>
+                        <h2>Upcoming Events</h2>
+                    </div>
+                    <button type="button" id="eventsButton" onclick="loadNorfolkEvents()">Refresh events</button>
+                </div>
+                <p class="events-status" id="eventsStatus">Looking for Norfolk events...</p>
+                <div class="events-list" id="eventsList" aria-live="polite"></div>
+            </article>
+        </section>
+
+        <section class="tab-panel dashboard" id="recipesPanel" role="tabpanel" aria-labelledby="recipesTab" hidden>
+            <article class="card full recipe-card">
+                <div class="events-toolbar">
+                    <div>
+                        <p class="eyebrow">For the Cook</p>
+                        <h2>Recipe Box</h2>
+                    </div>
+                    <button type="button" id="recipeButton" onclick="loadRecipe()">Refresh recipe</button>
+                </div>
+                <div class="recipe-types" aria-label="Recipe types">
+                    <button class="recipe-type-button" type="button" aria-pressed="true" data-recipe-type="breakfast" onclick="selectRecipeType('breakfast')">Breakfast</button>
+                    <button class="recipe-type-button" type="button" aria-pressed="false" data-recipe-type="lunch" onclick="selectRecipeType('lunch')">Lunch</button>
+                    <button class="recipe-type-button" type="button" aria-pressed="false" data-recipe-type="dinner" onclick="selectRecipeType('dinner')">Dinner</button>
+                    <button class="recipe-type-button" type="button" aria-pressed="false" data-recipe-type="dessert" onclick="selectRecipeType('dessert')">Dessert</button>
+                </div>
+                <p class="recipe-status" id="recipeStatus">Finding something fun to cook...</p>
+                <div class="recipe-box" id="recipeBox" aria-live="polite"></div>
+            </article>
+        </section>
+    </section>
+</main>
+
+<footer>Made with love.</footer>
+
+<script>
+const PASSCODE = "9248";
+const START_DATE = new Date("2024-03-12T00:00:00");
+
+const messages = [
+    "I hope today feels gentle for you.",
+    "You're stronger than you think and softer than the world deserves.",
+    "If today is heavy, you don't have to carry it alone.",
+    "You make my life better just by being in it.",
+    "I love the way your mind works.",
+    "You are my favorite kind of peace.",
+    "I am proud of you, even on the quiet days."
+];
+
+const timeModes = {
+    morning: {
+        badge: "Morning mode",
+        greeting: "Good morning, Corinne",
+        prompt: "Start small today: water, one prayer, one song, then the next right thing."
+    },
+    afternoon: {
+        badge: "Afternoon mode",
+        greeting: "Good afternoon, Corinne",
+        prompt: "Check in with yourself: unclench your jaw, breathe deep, and do not rush your own heart."
+    },
+    night: {
+        badge: "Night mode",
+        greeting: "Good night, Corinne",
+        prompt: "Let today be done. You are allowed to rest before everything is perfect."
+    }
+};
+
+const devotionals = [
+    {
+        title: "The grace of one faithful step",
+        body: "There is mercy in not being asked to hold the whole future at once. God often gives light the way dawn gives light: not the entire road, but enough to see where your foot can land next. Today, faith may look less like certainty and more like taking one honest step while trusting that love is already ahead of you.",
+        prompt: "Practice: name the next faithful step, then let that be enough for this hour."
+    },
+    {
+        title: "Held beneath the weight",
+        body: "Some days ask more from the heart than the heart knows how to give. On those days, strength is not pretending the burden is light; it is letting God meet you under it. You are not less faithful because you are tired. You are human, beloved, and still held by hands stronger than your own.",
+        prompt: "Prayer: Lord, help me receive support instead of performing strength."
+    },
+    {
+        title: "A tender heart is holy ground",
+        body: "Tenderness is not weakness. A soft heart that has survived hard things is evidence of grace doing quiet work. The world may reward armor, but God often grows the deepest beauty in places that remain open to love, compassion, and wonder.",
+        prompt: "Practice: protect your tenderness today without apologizing for it."
+    },
+    {
+        title: "Loved before you produce",
+        body: "Your worth is not waiting at the end of a completed list. Before you answer the message, finish the work, fix the problem, or prove the point, you are already seen and loved. Let productivity be something you offer, not something you hide behind.",
+        prompt: "Reflection: what would change if you began from belovedness instead of pressure?"
+    },
+    {
+        title: "Small joys still count",
+        body: "Joy does not always arrive like celebration. Sometimes it comes as a song at the right moment, a kind word, a warm drink, a funny pug face, or one deep breath after a long morning. Small mercies are not small to the soul when they remind you that goodness is still near.",
+        prompt: "Practice: notice one small mercy and receive it without rushing past it."
+    },
+    {
+        title: "Peace that does not need permission",
+        body: "Peace is not always the absence of stress. Sometimes it is the quiet refusal to let stress become your master. Christ offers a peace that can sit with you in unfinished rooms, uncertain plans, and ordinary responsibilities, steadying the heart from the inside.",
+        prompt: "Prayer: Jesus, make peace louder in me than fear."
+    },
+    {
+        title: "Courage with a quiet voice",
+        body: "Courage is not always dramatic. Sometimes it is answering the day softly and still refusing to disappear. Sometimes it is telling the truth, asking for help, trying again, or resting before resentment takes root. God sees quiet courage too.",
+        prompt: "Practice: choose one brave, gentle thing and do it without needing applause."
+    }
+];
+
+const womanQuotes = [
+    {
+        text: "The future belongs to those who believe in the beauty of their dreams.",
+        author: "Eleanor Roosevelt"
+    },
+    {
+        text: "Nothing in life is to be feared; it is only to be understood.",
+        author: "Marie Curie"
+    },
+    {
+        text: "There is no limit to what we, as women, can accomplish.",
+        author: "Michelle Obama"
+    },
+    {
+        text: "I am not afraid of storms, for I am learning how to sail my ship.",
+        author: "Louisa May Alcott"
+    },
+    {
+        text: "The most common way people give up their power is by thinking they don't have any.",
+        author: "Alice Walker"
+    },
+    {
+        text: "No one can make you feel inferior without your consent.",
+        author: "Eleanor Roosevelt"
+    },
+    {
+        text: "I dwell in possibility.",
+        author: "Emily Dickinson"
+    }
+];
+
+const musicMoods = {
+    soft: {
+        label: "Soft mode",
+        songs: [
+            { title: "Sextape", artist: "Deftones" },
+            { title: "Cherry Waves", artist: "Deftones" },
+            { title: "Entombed", artist: "Deftones" },
+            { title: "Beauty School", artist: "Deftones" },
+            { title: "Apocalypse", artist: "Cigarettes After Sex" },
+            { title: "Sweet", artist: "Cigarettes After Sex" },
+            { title: "Nothing's Gonna Hurt You Baby", artist: "Cigarettes After Sex" },
+            { title: "Must Be Doin' Somethin' Right", artist: "Billy Currington" },
+            { title: "Is It Really You?", artist: "Loathe" },
+            { title: "Two-Way Mirror", artist: "Loathe" },
+            { title: "Rain", artist: "Sleep Token" },
+            { title: "Constance", artist: "Spiritbox" }
+        ]
+    },
+    heavy: {
+        label: "Heavy mode",
+        songs: [
+            { title: "The Red", artist: "Chevelle" },
+            { title: "Send the Pain Below", artist: "Chevelle" },
+            { title: "Vitamin R", artist: "Chevelle" },
+            { title: "Still Running", artist: "Chevelle" },
+            { title: "Tears Don't Fall", artist: "Bullet For My Valentine" },
+            { title: "Your Betrayal", artist: "Bullet For My Valentine" },
+            { title: "Another Life", artist: "Motionless In White" },
+            { title: "Voices", artist: "Motionless In White" },
+            { title: "In the End", artist: "Black Veil Brides" },
+            { title: "Knives and Pens", artist: "Black Veil Brides" },
+            { title: "Be Quiet and Drive", artist: "Deftones" },
+            { title: "Digital Bath", artist: "Deftones" },
+            { title: "Circle With Me", artist: "Spiritbox" },
+            { title: "The Summoning", artist: "Sleep Token" }
+        ]
+    },
+    worship: {
+        label: "Worship mode",
+        songs: [
+            { title: "Gratitude", artist: "Brandon Lake" },
+            { title: "Goodness of God", artist: "CeCe Winans" },
+            { title: "Firm Foundation", artist: "Cody Carnes" },
+            { title: "Jireh", artist: "Elevation Worship Maverick City Music" },
+            { title: "Hippies and Cowboys", artist: "Cody Jinks" },
+            { title: "Mamma Song", artist: "Cody Jinks" },
+            { title: "Oceans", artist: "Hillsong UNITED" },
+            { title: "What a Beautiful Name", artist: "Hillsong Worship" },
+            { title: "Reckless Love", artist: "Cory Asbury" },
+            { title: "Holy Forever", artist: "Chris Tomlin" }
+        ]
+    },
+    carRide: {
+        label: "Car ride mode",
+        songs: [
+            { title: "Rosemary", artist: "Deftones" },
+            { title: "Minerva", artist: "Deftones" },
+            { title: "Jars", artist: "Chevelle" },
+            { title: "Closure", artist: "Chevelle" },
+            { title: "Good Directions", artist: "Billy Currington" },
+            { title: "People Are Crazy", artist: "Billy Currington" },
+            { title: "Loud and Heavy", artist: "Cody Jinks" },
+            { title: "Wish You Were Here", artist: "Cody Jinks" },
+            { title: "Starlight", artist: "Muse" },
+            { title: "Supermassive Black Hole", artist: "Muse" },
+            { title: "The Summoning", artist: "Sleep Token" },
+            { title: "Granite", artist: "Sleep Token" },
+            { title: "My Own Summer", artist: "Deftones" },
+            { title: "An Evening with El Diablo", artist: "Chevelle" }
+        ]
+    },
+    sadSafe: {
+        label: "Sad but safe mode",
+        songs: [
+            { title: "Change (In the House of Flies)", artist: "Deftones" },
+            { title: "Risk", artist: "Deftones" },
+            { title: "K.", artist: "Cigarettes After Sex" },
+            { title: "Cry", artist: "Cigarettes After Sex" },
+            { title: "Somewhere in My Car", artist: "Cody Jinks" },
+            { title: "Let Me Down Easy", artist: "Billy Currington" },
+            { title: "The Apparition", artist: "Sleep Token" },
+            { title: "Atlantic", artist: "Sleep Token" },
+            { title: "Constance", artist: "Spiritbox" },
+            { title: "Is It Really You?", artist: "Loathe" },
+            { title: "One Lonely Visitor", artist: "Chevelle" },
+            { title: "Bend the Bracket", artist: "Chevelle" }
+        ]
+    },
+    confidence: {
+        label: "Confidence mode",
+        songs: [
+            { title: "The Red", artist: "Chevelle" },
+            { title: "Face to the Floor", artist: "Chevelle" },
+            { title: "Uprising", artist: "Muse" },
+            { title: "Hysteria", artist: "Muse" },
+            { title: "King for a Day", artist: "Pierce The Veil" },
+            { title: "Masterpiece", artist: "Motionless In White" },
+            { title: "Fallen Angels", artist: "Black Veil Brides" },
+            { title: "Scream Aim Fire", artist: "Bullet For My Valentine" },
+            { title: "Diamond Eyes", artist: "Deftones" },
+            { title: "Rocket Skates", artist: "Deftones" },
+            { title: "Holy Roller", artist: "Spiritbox" },
+            { title: "Jaded", artist: "Spiritbox" },
+            { title: "Vore", artist: "Sleep Token" },
+            { title: "Heavy Is the Head That Falls with the Weight of a Thousand Thoughts", artist: "Loathe" }
+        ]
+    }
+};
+
+let selectedMusicMood = "soft";
+let lastMusicBatch = [];
+
+const bibleVerses = [
+    {
+        text: "The Lord is my shepherd; I shall not want.",
+        reference: "Psalm 23:1"
+    },
+    {
+        text: "Cast all your anxiety on him because he cares for you.",
+        reference: "1 Peter 5:7"
+    },
+    {
+        text: "Be still, and know that I am God.",
+        reference: "Psalm 46:10"
+    },
+    {
+        text: "She is clothed with strength and dignity; she can laugh at the days to come.",
+        reference: "Proverbs 31:25"
+    },
+    {
+        text: "The Lord is near to all who call on him, to all who call on him in truth.",
+        reference: "Psalm 145:18"
+    },
+    {
+        text: "Let all that you do be done in love.",
+        reference: "1 Corinthians 16:14"
+    },
+    {
+        text: "The joy of the Lord is your strength.",
+        reference: "Nehemiah 8:10"
+    },
+    {
+        text: "When I am afraid, I put my trust in you.",
+        reference: "Psalm 56:3"
+    },
+    {
+        text: "He will cover you with his feathers, and under his wings you will find refuge.",
+        reference: "Psalm 91:4"
+    },
+    {
+        text: "My grace is sufficient for you, for my power is made perfect in weakness.",
+        reference: "2 Corinthians 12:9"
+    },
+    {
+        text: "The Lord will fight for you; you need only to be still.",
+        reference: "Exodus 14:14"
+    },
+    {
+        text: "Above all else, guard your heart, for everything you do flows from it.",
+        reference: "Proverbs 4:23"
+    }
+];
+
+let currentVerseIndex = -1;
+
+const dateIdeas = [
+    {
+        title: "Chrysler Museum slow wander",
+        description: "We walk through the Chrysler Museum, each pick an artwork we would want the other person to see, then grab a cafe drink or dessert after.",
+        cost: "free-$",
+        time: "1-2 hrs",
+        energy: "calm",
+        bestFor: "rainy day",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=Chrysler+Museum+of+Art+Norfolk+VA",
+        note: "Cute rule: we each pick one favorite before we leave."
+    },
+    {
+        title: "NEON District mural walk",
+        description: "Walk around the NEON District, find murals, take a few photos, and end with coffee, dessert, or a casual bite nearby.",
+        cost: "$",
+        time: "1-2 hrs",
+        energy: "creative",
+        bestFor: "afternoon",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=NEON+District+Norfolk+VA",
+        note: "Take one serious photo, one blurry photo, one dramatic photo, and one favorite."
+    },
+    {
+        title: "Norfolk Botanical Garden picnic",
+        description: "Visit the gardens, walk until you find the prettiest spot, then sit for snacks or a picnic-style moment.",
+        cost: "$$",
+        time: "2-3 hrs",
+        energy: "peaceful",
+        bestFor: "sunny day",
+        distance: "about 7-10 mi",
+        link: "https://www.google.com/maps/search/?api=1&query=Norfolk+Botanical+Garden",
+        note: "Bring one flower fact, even if you have to look it up in the parking lot."
+    },
+    {
+        title: "Waterside and riverwalk night",
+        description: "Get something casual around Waterside, then walk near the Elizabeth River and pick a bench for a quiet talk.",
+        cost: "$$",
+        time: "1-2 hrs",
+        energy: "easy",
+        bestFor: "evening",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=Waterside+District+Norfolk+VA",
+        note: "Question for us: what is one small thing we want more of this month?"
+    },
+    {
+        title: "Ocean View blanket date",
+        description: "Bring a blanket, snacks, and a playlist to Ocean View for a low-pressure beach sit or sunset walk.",
+        cost: "$",
+        time: "1-2 hrs",
+        energy: "soft",
+        bestFor: "sunset",
+        distance: "about 5-8 mi",
+        link: "https://www.google.com/maps/search/?api=1&query=Ocean+View+Beach+Norfolk+VA",
+        note: "Let the playlist start heavier and end with one soft song."
+    },
+    {
+        title: "First Landing mini escape",
+        description: "Drive to First Landing State Park for trails, beach air, and a little reset that feels farther from normal life than it really is.",
+        cost: "$",
+        time: "3-5 hrs",
+        energy: "outdoorsy",
+        bestFor: "clear day",
+        distance: "about 20-25 mi",
+        link: "https://www.google.com/maps/search/?api=1&query=First+Landing+State+Park+Virginia+Beach",
+        note: "Bring water, a sweatshirt, and a car snack we both get excited about."
+    },
+    {
+        title: "Virginia Beach boardwalk reset",
+        description: "Do the oceanfront boardwalk, split something sweet, and walk until you find the part of the night that feels quiet.",
+        cost: "$$",
+        time: "3-4 hrs",
+        energy: "classic",
+        bestFor: "warm evening",
+        distance: "about 20-25 mi",
+        link: "https://www.google.com/maps/search/?api=1&query=Virginia+Beach+Oceanfront",
+        note: "Make it a no-rush date: the point is the walk, not the plan."
+    },
+    {
+        title: "Outer Banks daydream drive",
+        description: "If you have a free day, drive toward the Outer Banks for beach time, photos, snacks, and a date that feels like a tiny trip.",
+        cost: "$$$",
+        time: "full day",
+        energy: "adventure",
+        bestFor: "day off",
+        distance: "about 80-100 mi",
+        link: "https://www.google.com/maps/search/?api=1&query=Outer+Banks+NC",
+        note: "Only pick this one when you can make the drive part of the date, not just transportation."
+    },
+    {
+        title: "Ghent coffee and window shopping",
+        description: "Wander through Ghent, grab coffee, and stop anywhere that looks interesting without making the plan too serious.",
+        cost: "$",
+        time: "1-2 hrs",
+        energy: "casual",
+        bestFor: "slow morning",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=Ghent+Norfolk+VA+coffee",
+        note: "Pick one little treat to split before heading home."
+    },
+    {
+        title: "Freemason historic walk",
+        description: "Take a quiet walk through Freemason, look at the old houses and cobblestone streets, then find a bench or dessert nearby.",
+        cost: "free-$",
+        time: "1 hr",
+        energy: "gentle",
+        bestFor: "cool evening",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=Freemason+District+Norfolk+VA",
+        note: "Make it a hand-holding walk, not a speed walk."
+    },
+    {
+        title: "Selden Market browse date",
+        description: "Browse Selden Market, look at local shops, and pick something small that feels like a tiny souvenir from the day.",
+        cost: "$-$$",
+        time: "45-90 min",
+        energy: "easy",
+        bestFor: "rainy day",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=Selden+Market+Norfolk+VA",
+        note: "The budget can be tiny; the point is choosing something together."
+    },
+    {
+        title: "Pagoda garden pause",
+        description: "Visit the Pagoda and Oriental Garden for a calm walk, a few photos, and a quiet minute by the water.",
+        cost: "free-$",
+        time: "45-90 min",
+        energy: "peaceful",
+        bestFor: "sunny afternoon",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=Pagoda+and+Oriental+Garden+Norfolk+VA",
+        note: "Read the daily verse together before leaving."
+    },
+    {
+        title: "Naro movie night",
+        description: "Catch a movie at the Naro, then talk about the best scene on the way back.",
+        cost: "$$",
+        time: "2-3 hrs",
+        energy: "cozy",
+        bestFor: "date night",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=Naro+Expanded+Cinema+Norfolk+VA",
+        note: "Popcorn is not optional unless dinner is involved."
+    },
+    {
+        title: "MacArthur snack and stroll",
+        description: "Do a low-pressure mall wander, pick a snack, and stop somewhere to people-watch for a little while.",
+        cost: "$",
+        time: "1-2 hrs",
+        energy: "simple",
+        bestFor: "too hot or rainy",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=MacArthur+Center+Norfolk+VA",
+        note: "Each person gets to pick one store to browse with no judgment."
+    },
+    {
+        title: "Chelsea food crawl",
+        description: "Pick two nearby spots in Chelsea: one for food, one for a drink, coffee, or dessert.",
+        cost: "$$",
+        time: "2 hrs",
+        energy: "fun",
+        bestFor: "Friday night",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=Chelsea+Norfolk+VA+restaurants",
+        note: "The rule is no rushing between stops."
+    },
+    {
+        title: "Hermitage Museum garden date",
+        description: "Walk around the Hermitage Museum and gardens for art, water views, and a slower kind of afternoon.",
+        cost: "$-$$",
+        time: "1-2 hrs",
+        energy: "soft",
+        bestFor: "pretty weather",
+        distance: "about 5-8 mi",
+        link: "https://www.google.com/maps/search/?api=1&query=Hermitage+Museum+and+Gardens+Norfolk+VA",
+        note: "Take one photo that looks like it belongs in a scrapbook."
+    },
+    {
+        title: "Norfolk Tides game",
+        description: "Go to a Tides game, get ballpark food, and enjoy a date where the entertainment is already built in.",
+        cost: "$$",
+        time: "3 hrs",
+        energy: "lively",
+        bestFor: "game day",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=Harbor+Park+Norfolk+VA",
+        note: "Pick one silly scoreboard tradition to fully commit to."
+    },
+    {
+        title: "IKEA tiny apartment game",
+        description: "Go to IKEA and pretend to choose a tiny apartment setup together, then get a snack before leaving.",
+        cost: "$",
+        time: "1-2 hrs",
+        energy: "playful",
+        bestFor: "rainy day",
+        distance: "about 15-20 mi",
+        link: "https://www.google.com/maps/search/?api=1&query=IKEA+Norfolk+VA",
+        note: "Each room gets a rating out of ten."
+    },
+    {
+        title: "Mount Trashmore picnic walk",
+        description: "Drive to Mount Trashmore for a walk, a simple picnic, or just a change of scenery with a good view.",
+        cost: "$",
+        time: "2 hrs",
+        energy: "outdoorsy",
+        bestFor: "clear afternoon",
+        distance: "about 15-20 mi",
+        link: "https://www.google.com/maps/search/?api=1&query=Mount+Trashmore+Park+Virginia+Beach",
+        note: "Bring a blanket and one snack that feels nostalgic."
+    },
+    {
+        title: "Chesapeake Arboretum reset",
+        description: "Take a peaceful walk through the Chesapeake Arboretum and make it a low-noise reset date.",
+        cost: "free",
+        time: "1-2 hrs",
+        energy: "quiet",
+        bestFor: "overstimulated day",
+        distance: "about 15-20 mi",
+        link: "https://www.google.com/maps/search/?api=1&query=Chesapeake+Arboretum",
+        note: "No big agenda; just walk, breathe, and be together."
+    },
+    {
+        title: "Cape Henry lighthouse mini trip",
+        description: "Head toward Cape Henry, see the lighthouse area, and turn it into a small coastal adventure.",
+        cost: "$$",
+        time: "3-4 hrs",
+        energy: "adventure",
+        bestFor: "day date",
+        distance: "about 25-30 mi",
+        link: "https://www.google.com/maps/search/?api=1&query=Cape+Henry+Lighthouse+Virginia+Beach",
+        note: "This one deserves a photo together, even if it takes three tries."
+    },
+    {
+        title: "At-home dessert board",
+        description: "Build a dessert board at home with fruit, chocolate, cookies, and one thing neither of you has tried before.",
+        cost: "$",
+        time: "1 hr",
+        energy: "cozy",
+        bestFor: "staying in",
+        distance: "home",
+        link: "https://www.google.com/maps/search/?api=1&query=grocery+store+near+Norfolk+VA",
+        note: "Light a candle and make it feel intentionally cute."
+    },
+    {
+        title: "Library and coffee quiet date",
+        description: "Visit a library, each pick a book or poem to show the other, then go get coffee.",
+        cost: "free-$",
+        time: "1-2 hrs",
+        energy: "quiet",
+        bestFor: "slow day",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=Norfolk+VA+library+coffee",
+        note: "Read one paragraph out loud if it feels sweet, not awkward."
+    },
+    {
+        title: "Sunrise doughnut run",
+        description: "Wake up early, grab doughnuts or pastries, and eat them somewhere with a pretty morning view.",
+        cost: "$",
+        time: "1 hr",
+        energy: "sweet",
+        bestFor: "early morning",
+        distance: "Norfolk / close",
+        link: "https://www.google.com/maps/search/?api=1&query=doughnuts+Norfolk+VA",
+        note: "This one counts extra because waking up early is an act of love."
+    }
+];
+
+const nextSteps = [
+    {
+        title: "Drink some water",
+        detail: "Take ten slow sips. No fixing your whole life first. Just water."
+    },
+    {
+        title: "Play one song",
+        detail: "Pick one song that matches the mood, then let it finish before deciding what comes next."
+    },
+    {
+        title: "Pray one honest sentence",
+        detail: "It does not need to sound polished. Try: Lord, please stay close to me right now."
+    },
+    {
+        title: "Text Pookie",
+        detail: "Send one simple message. Even just 'I need a little comfort' counts."
+    },
+    {
+        title: "Step outside for two minutes",
+        detail: "No destination. Just air, light, and proof that the world is bigger than this feeling."
+    },
+    {
+        title: "Unclench everything",
+        detail: "Drop your shoulders, relax your jaw, soften your hands, and take three slow breaths."
+    },
+    {
+        title: "Do the smallest reset",
+        detail: "Clear one cup, one wrapper, one shirt, or one tiny surface. Stop after one if that is enough."
+    },
+    {
+        title: "Eat something simple",
+        detail: "If food has been weird today, pick something easy and kind to your body."
+    },
+    {
+        title: "Open the panic button",
+        detail: "Read the Lord's Prayer slowly before doing anything else."
+    },
+    {
+        title: "Let the pug button decide",
+        detail: "Press Show pug until one makes you smile, even a little."
+    },
+    {
+        title: "Write one sentence",
+        detail: "Start with: Right now I feel... Then stop there if that is all you have."
+    },
+    {
+        title: "Make the room softer",
+        detail: "Dim a light, grab a blanket, light a candle, or put on comfier clothes."
+    }
+];
+
+let lastNextStep = "";
+
+const eventFallbackLinks = [
+    {
+        title: "VisitNorfolk Events",
+        url: "https://www.visitnorfolk.com/events/",
+        note: "Citywide events, concerts, markets, shows, and weekend ideas."
+    },
+    {
+        title: "Downtown Norfolk",
+        url: "https://www.downtownnorfolk.org/events",
+        note: "Downtown happenings, food events, art walks, and local pop-ups."
+    },
+    {
+        title: "Norfolk City Calendar",
+        url: "https://www.norfolk.gov/Calendar.aspx",
+        note: "Community events, arts and culture, city programs, and public calendars."
+    }
+];
+
+const recipeFallbacks = [
+    {
+        strMeal: "Creamy Garlic Pasta Night",
+        strMealThumb: "",
+        strCategory: "Pasta",
+        strArea: "Comfort",
+        strInstructions: "Make pasta, toss with butter, garlic, cream or milk, parmesan, salt, pepper, and a little pasta water. Add chicken or shrimp if you want it more filling.",
+        strSource: "https://www.google.com/search?q=creamy+garlic+pasta+recipe",
+        strYoutube: "",
+        strIngredient1: "Pasta",
+        strMeasure1: "1 box",
+        strIngredient2: "Garlic",
+        strMeasure2: "3 cloves",
+        strIngredient3: "Parmesan",
+        strMeasure3: "to taste",
+        strIngredient4: "Cream",
+        strMeasure4: "1 cup"
+    }
+];
+
+const recipeSearches = {
+    breakfast: ["pancakes", "breakfast", "omelette", "french toast", "waffles"],
+    lunch: ["sandwich", "salad", "soup", "wrap", "chicken"],
+    dinner: ["pasta", "chicken", "beef", "salmon", "curry", "rice"],
+    dessert: ["cake", "cheesecake", "brownies", "cookies", "pudding"]
+};
+
+const recipeTypeLabels = {
+    breakfast: "Breakfast",
+    lunch: "Lunch",
+    dinner: "Dinner",
+    dessert: "Dessert"
+};
+
+let selectedRecipeType = "breakfast";
+
+const lockScreen = document.getElementById("lockScreen");
+const lockForm = document.getElementById("lockForm");
+const lockError = document.getElementById("lockError");
+const passInput = document.getElementById("pass");
+const panicOverlay = document.getElementById("panicOverlay");
+
+lockForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (passInput.value === PASSCODE) {
+        lockScreen.hidden = true;
+        lockError.textContent = "";
+        return;
+    }
+
+    lockError.textContent = "Try that code one more time.";
+    passInput.select();
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panicOverlay.hidden) {
+        closePanicMode();
+    }
+});
+
+function chooseItem(items) {
+    return items[Math.floor(Math.random() * items.length)];
+}
+
+function getDailyIndex(items) {
+    const day = Math.floor(Date.now() / 86400000);
+    return day % items.length;
+}
+
+function escapeHtml(value) {
+    return value.replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function openPanicMode() {
+    panicOverlay.hidden = false;
+    panicOverlay.querySelector("button").focus();
+}
+
+function closePanicMode() {
+    panicOverlay.hidden = true;
+}
+
+function setDailyMessage() {
+    document.getElementById("dailyMsg").innerText = messages[getDailyIndex(messages)];
+}
+
+function setTimeMode() {
+    const hour = new Date().getHours();
+    let mode = timeModes.afternoon;
+
+    if (hour < 12) {
+        mode = timeModes.morning;
+    } else if (hour >= 18) {
+        mode = timeModes.night;
+    }
+
+    document.getElementById("timeMode").innerText = mode.badge;
+    document.getElementById("timeGreeting").innerText = mode.greeting;
+    document.getElementById("dailyPrompt").innerText = mode.prompt;
+}
+
+function updateDays() {
+    const today = new Date();
+    const diff = Math.max(0, Math.floor((today - START_DATE) / 86400000));
+    document.getElementById("days").innerText = diff.toLocaleString();
+}
+
+function switchTab(tabName) {
+    const devotionalSelected = tabName === "devotional";
+    const forYouSelected = tabName === "forYou";
+    const countdownsSelected = tabName === "countdowns";
+    const eventsSelected = tabName === "events";
+    const recipesSelected = tabName === "recipes";
+    document.getElementById("devotionalTab").setAttribute("aria-selected", String(devotionalSelected));
+    document.getElementById("forYouTab").setAttribute("aria-selected", String(forYouSelected));
+    document.getElementById("countdownsTab").setAttribute("aria-selected", String(countdownsSelected));
+    document.getElementById("eventsTab").setAttribute("aria-selected", String(eventsSelected));
+    document.getElementById("recipesTab").setAttribute("aria-selected", String(recipesSelected));
+    document.getElementById("devotionalPanel").hidden = !devotionalSelected;
+    document.getElementById("forYouPanel").hidden = !forYouSelected;
+    document.getElementById("countdownsPanel").hidden = !countdownsSelected;
+    document.getElementById("eventsPanel").hidden = !eventsSelected;
+    document.getElementById("recipesPanel").hidden = !recipesSelected;
+}
+
+function setDailyDevotional() {
+    const devotional = devotionals[getDailyIndex(devotionals)];
+    document.getElementById("devotionalTitle").innerText = devotional.title;
+    document.getElementById("devotionalBody").innerText = devotional.body;
+    document.getElementById("devotionalPrompt").innerText = devotional.prompt;
+}
+
+function setWomanQuote() {
+    const quote = womanQuotes[getDailyIndex(womanQuotes)];
+    document.getElementById("womanQuote").innerText = `"${quote.text}"`;
+    document.getElementById("womanQuoteAuthor").innerText = quote.author;
+}
+
+function spotifySearchUrl(song) {
+    return `https://open.spotify.com/search/${encodeURIComponent(`${song.artist} ${song.title}`)}`;
+}
+
+function getShuffledSongs(count) {
+    const shuffled = [...musicMoods[selectedMusicMood].songs].sort(() => Math.random() - 0.5);
+    const fresh = shuffled.filter((song) => !lastMusicBatch.some((lastSong) => lastSong.title === song.title && lastSong.artist === song.artist));
+    const batch = fresh.length >= count ? fresh.slice(0, count) : shuffled.slice(0, count);
+    lastMusicBatch = batch;
+    return batch;
+}
+
+function selectMusicMood(mood) {
+    selectedMusicMood = mood;
+    lastMusicBatch = [];
+    document.querySelectorAll(".mood-button").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.mood === mood));
+    });
+    document.getElementById("musicModeLabel").innerText = musicMoods[mood].label;
+    refreshMusic();
+}
+
+function refreshMusic() {
+    const songs = getShuffledSongs(4);
+    document.getElementById("musicList").innerHTML = songs.map((song) => `
+        <a class="song-link" href="${spotifySearchUrl(song)}" target="_blank" rel="noopener">
+            <span class="song-title">${escapeHtml(song.title)}</span>
+            <span class="song-artist">${escapeHtml(song.artist)}</span>
+        </a>
+    `).join("");
+}
+
+function newDateIdea() {
+    const idea = chooseItem(dateIdeas);
+    document.getElementById("dateIdea").innerHTML = `
+        <div class="date-idea-main">
+            <h3 class="date-idea-title">${escapeHtml(idea.title)}</h3>
+            <p class="date-idea-description">${escapeHtml(idea.description)}</p>
+            <div class="date-tags" aria-label="Date details">
+                <span class="date-tag" title="Cost">💸 ${escapeHtml(idea.cost)}</span>
+                <span class="date-tag" title="Time">⏱ ${escapeHtml(idea.time)}</span>
+                <span class="date-tag" title="Energy">✨ ${escapeHtml(idea.energy)}</span>
+                <span class="date-tag" title="Best for">🌤 ${escapeHtml(idea.bestFor)}</span>
+                <span class="date-tag" title="Distance from Norfolk">🧭 ${escapeHtml(idea.distance)}</span>
+            </div>
+            <p class="date-note">${escapeHtml(idea.note)}</p>
+        </div>
+        <a class="date-map-link" href="${idea.link}" target="_blank" rel="noopener">Open map idea</a>
+    `;
+}
+
+function newNextStep() {
+    const options = nextSteps.filter((step) => step.title !== lastNextStep);
+    const step = chooseItem(options.length ? options : nextSteps);
+    lastNextStep = step.title;
+
+    document.getElementById("nextStep").innerHTML = `
+        <h3 class="next-step-title">${escapeHtml(step.title)}</h3>
+        <p class="next-step-detail">${escapeHtml(step.detail)}</p>
+    `;
+}
+
+function formatEventDate(timestamp) {
+    if (!timestamp) {
+        return "date varies";
+    }
+
+    return new Date(timestamp * 1000).toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric"
+    });
+}
+
+function parseVisitNorfolkEvents(html) {
+    const eventPattern = /"title":"(.*?)".*?"label":"(.*?)".*?"url":"(.*?)".*?"dates":\[(.*?)\].*?"time":(null|"(.*?)")/gs;
+    const events = [];
+    const seen = new Set();
+    let match;
+
+    while ((match = eventPattern.exec(html)) && events.length < 12) {
+        const title = JSON.parse(`"${match[1]}"`);
+        const label = JSON.parse(`"${match[2]}"`);
+        const url = JSON.parse(`"${match[3]}"`);
+        const dates = match[4].split(",").map((date) => Number(date.trim())).filter(Boolean);
+        const time = match[6] ? JSON.parse(`"${match[6]}"`) : "Time varies";
+        const key = `${title}-${dates[0] || ""}`;
+
+        if (!seen.has(key)) {
+            seen.add(key);
+            events.push({
+                title,
+                label,
+                time,
+                date: dates[0],
+                url: `https://www.visitnorfolk.com${url}`
+            });
+        }
+    }
+
+    return events;
+}
+
+function renderEventFallback() {
+    document.getElementById("eventsList").innerHTML = `
+        <div class="event-fallback">
+            ${eventFallbackLinks.map((link) => `
+                <a href="${link.url}" target="_blank" rel="noopener">
+                    ${escapeHtml(link.title)}
+                    <span class="song-artist">${escapeHtml(link.note)}</span>
+                </a>
+            `).join("")}
+        </div>
+    `;
+}
+
+function renderEvents(events) {
+    document.getElementById("eventsList").innerHTML = events.slice(0, 6).map((event) => `
+        <a class="event-item" href="${event.url}" target="_blank" rel="noopener">
+            <h3 class="event-title">${escapeHtml(event.title)}</h3>
+            <div class="event-meta">
+                <span class="event-chip">📍 Norfolk</span>
+                <span class="event-chip">📅 ${escapeHtml(formatEventDate(event.date))}</span>
+                <span class="event-chip">⏱ ${escapeHtml(event.time)}</span>
+                <span class="event-chip">🎟 ${escapeHtml(event.label)}</span>
+            </div>
+        </a>
+    `).join("");
+}
+
+async function loadNorfolkEvents() {
+    const status = document.getElementById("eventsStatus");
+    const button = document.getElementById("eventsButton");
+    const sourceUrl = "https://www.visitnorfolk.com/events/";
+    const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(sourceUrl)}`;
+
+    status.innerText = "Looking for Norfolk events...";
+    button.disabled = true;
+
+    try {
+        const response = await fetch(proxyUrl);
+
+        if (!response.ok) {
+            throw new Error("Events request failed");
+        }
+
+        const html = await response.text();
+        const events = parseVisitNorfolkEvents(html);
+
+        if (!events.length) {
+            throw new Error("No events found");
+        }
+
+        renderEvents(events);
+        status.innerText = "Pulled from VisitNorfolk. Tap an event to see details.";
+    } catch (error) {
+        renderEventFallback();
+        status.innerText = "Live loading is blocked right now, but these links open the best Norfolk event calendars.";
+    } finally {
+        button.disabled = false;
+    }
+}
+
+function getRecipeIngredients(meal) {
+    const ingredients = [];
+
+    for (let index = 1; index <= 20; index += 1) {
+        const ingredient = meal[`strIngredient${index}`];
+        const measure = meal[`strMeasure${index}`];
+
+        if (ingredient && ingredient.trim()) {
+            ingredients.push(`${measure ? measure.trim() : ""} ${ingredient.trim()}`.trim());
+        }
+    }
+
+    return ingredients;
+}
+
+function getRecipeTags(meal) {
+    const tags = ["📱 social-style idea", "🍽 dinner for Pookie"];
+
+    if (meal.strCategory) {
+        tags.push(`🍳 ${meal.strCategory}`);
+    }
+
+    if (meal.strArea) {
+        tags.push(`🌍 ${meal.strArea}`);
+    }
+
+    if ((meal.strInstructions || "").length < 900) {
+        tags.push("⏱ quick-ish");
+    } else {
+        tags.push("💫 weekend cook");
+    }
+
+    return tags;
+}
+
+function renderRecipe(meal) {
+    const ingredients = getRecipeIngredients(meal).slice(0, 8);
+    const tags = getRecipeTags(meal);
+    const summary = (meal.strInstructions || "Open the source for the full recipe.").split(".").slice(0, 2).join(". ").trim();
+    const image = meal.strMealThumb || "https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg";
+    const source = meal.strSource || `https://www.google.com/search?q=${encodeURIComponent(`${meal.strMeal} recipe`)}`;
+    const youtube = meal.strYoutube;
+
+    document.getElementById("recipeBox").innerHTML = `
+        <img class="recipe-image" src="${image}" alt="${escapeHtml(meal.strMeal)}">
+        <div class="recipe-content">
+            <h3 class="recipe-title">${escapeHtml(meal.strMeal)}</h3>
+            <div class="recipe-tags">
+                ${tags.map((tag) => `<span class="recipe-tag">${escapeHtml(tag)}</span>`).join("")}
+            </div>
+            <p class="recipe-summary">${escapeHtml(summary)}.</p>
+            <div class="recipe-ingredients">
+                ${ingredients.map((ingredient) => `<span class="ingredient-tag">${escapeHtml(ingredient)}</span>`).join("")}
+            </div>
+            <div class="recipe-actions">
+                <a href="${source}" target="_blank" rel="noopener">Open recipe</a>
+                ${youtube ? `<a href="${youtube}" target="_blank" rel="noopener">Watch video</a>` : ""}
+            </div>
+        </div>
+    `;
+}
+
+async function loadRecipe() {
+    const status = document.getElementById("recipeStatus");
+    const button = document.getElementById("recipeButton");
+    const terms = recipeSearches[selectedRecipeType];
+    const searchTerm = chooseItem(terms);
+
+    status.innerText = `Finding a ${recipeTypeLabels[selectedRecipeType].toLowerCase()} idea...`;
+    button.disabled = true;
+
+    try {
+        const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(searchTerm)}`);
+
+        if (!response.ok) {
+            throw new Error("Recipe request failed");
+        }
+
+        const data = await response.json();
+
+        if (!data.meals || !data.meals.length) {
+            throw new Error("No matching recipes");
+        }
+
+        renderRecipe(chooseItem(data.meals));
+        status.innerText = `${recipeTypeLabels[selectedRecipeType]} idea from TheMealDB. Refresh for another.`;
+    } catch (error) {
+        renderRecipe(recipeFallbacks[0]);
+        status.innerText = "Live recipes are being shy, so here is a cozy fallback.";
+    } finally {
+        button.disabled = false;
+    }
+}
+
+function selectRecipeType(type) {
+    selectedRecipeType = type;
+    document.querySelectorAll(".recipe-type-button").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.recipeType === type));
+    });
+    loadRecipe();
+}
+
+function formatDate(date) {
+    return date.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
+}
+
+function startOfToday() {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function nextAnnualDate(monthIndex, day) {
+    const today = startOfToday();
+    let target = new Date(today.getFullYear(), monthIndex, day);
+
+    if (target < today) {
+        target = new Date(today.getFullYear() + 1, monthIndex, day);
+    }
+
+    return target;
+}
+
+function daysUntil(target) {
+    return Math.ceil((target - startOfToday()) / 86400000);
+}
+
+function ageOnBirthday(birthDate, birthday) {
+    return birthday.getFullYear() - birthDate.getFullYear();
+}
+
+function setCountdown(prefix, target, label, note) {
+    const days = daysUntil(target);
+    document.getElementById(`${prefix}Days`).innerText = days.toLocaleString();
+    document.getElementById(`${prefix}Label`).innerText = days === 0 ? "today" : days === 1 ? "day away" : "days away";
+    document.getElementById(`${prefix}Date`).innerText = `${label}: ${formatDate(target)}`;
+
+    if (note) {
+        document.getElementById(note.id).innerText = note.text;
+    }
+}
+
+function setCountdowns() {
+    const anniversary = nextAnnualDate(2, 12);
+    const corinneBirthday = nextAnnualDate(11, 17);
+    const yourBirthday = nextAnnualDate(7, 4);
+    const christmas = nextAnnualDate(11, 25);
+    const valentines = nextAnnualDate(1, 14);
+    const newYear = nextAnnualDate(0, 1);
+
+    setCountdown("anniversary", anniversary, "Next anniversary");
+    setCountdown("corinneBirthday", corinneBirthday, "Next birthday");
+    setCountdown("yourBirthday", yourBirthday, "Next birthday");
+    setCountdown("christmas", christmas, "Next Christmas");
+    setCountdown("valentines", valentines, "Next Valentine's Day");
+    setCountdown("newYear", newYear, "Next New Year's Day");
+
+    document.getElementById("corinneAge").innerText = `Turns ${ageOnBirthday(new Date(2004, 11, 17), corinneBirthday)}`;
+    document.getElementById("yourAge").innerText = `Turns ${ageOnBirthday(new Date(2002, 7, 4), yourBirthday)}`;
+}
+
+async function newPug() {
+    const pugFrame = document.getElementById("pug");
+    pugFrame.innerHTML = '<div class="pug-empty">Finding a pug...</div>';
+
+    try {
+        const response = await fetch("https://dog.ceo/api/breed/pug/images/random");
+
+        if (!response.ok) {
+            throw new Error("Pug request failed");
+        }
+
+        const data = await response.json();
+        pugFrame.innerHTML = `<img src="${data.message}" alt="A random pug" loading="lazy">`;
+    } catch (error) {
+        pugFrame.innerHTML = '<div class="pug-empty">The pug portal is being shy. Try again in a moment.</div>';
+    }
+}
+
+function renderVerse(verseData) {
+    const verse = document.getElementById("verse");
+    const verseButton = document.getElementById("verseButton");
+    verse.classList.remove("is-error");
+    verse.classList.remove("is-loading");
+    verseButton.disabled = false;
+    verse.innerHTML = `
+        <p class="verse-text">${escapeHtml(verseData.text)}</p>
+        <span class="verse-reference">${escapeHtml(verseData.reference)}</span>
+    `;
+}
+
+function getVerse() {
+    currentVerseIndex = (currentVerseIndex + 1) % bibleVerses.length;
+    renderVerse(bibleVerses[currentVerseIndex]);
+}
+
+async function fetchRandomBibleVerse() {
+    const verse = document.getElementById("verse");
+    const verseButton = document.getElementById("verseButton");
+    verse.classList.remove("is-error");
+    verse.classList.add("is-loading");
+    verseButton.disabled = true;
+    verse.innerHTML = '<p class="verse-text">Finding a fresh verse...</p>';
+
+    try {
+        const response = await fetch("https://bible-api.com/data/web/random");
+
+        if (!response.ok) {
+            throw new Error("Bible request failed");
+        }
+
+        const data = await response.json();
+        const randomVerse = data.random_verse;
+        renderVerse({
+            text: randomVerse.text.trim(),
+            reference: `${randomVerse.book} ${randomVerse.chapter}:${randomVerse.verse}`
+        });
+    } catch (error) {
+        verse.classList.remove("is-loading");
+        verse.classList.add("is-error");
+        getVerse();
+    } finally {
+        verseButton.disabled = false;
+    }
+}
+
+function setDailyVerse() {
+    currentVerseIndex = getDailyIndex(bibleVerses);
+    renderVerse(bibleVerses[currentVerseIndex]);
+}
+
+setDailyMessage();
+setTimeMode();
+updateDays();
+setDailyDevotional();
+setWomanQuote();
+setCountdowns();
+refreshMusic();
+setDailyVerse();
+loadNorfolkEvents();
+loadRecipe();
+</script>
+</body>
+</html>
